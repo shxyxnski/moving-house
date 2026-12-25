@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e8f0f2">
+<title>Moving house</title>
+<meta name="claude:search" content="A family moving calculator in Farsi and English. Shows month by month whether moving to a cheaper flat pays off, the costs line by line, the cash needed, the timeline and nine flats to compare. A water-level chart shows being ahead or behind.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <p class="site" data-t="site"></p>
+  <div class="seg lang" role="group" aria-label="زبان / Language">
+    <button type="button" data-lang="fa" lang="fa">فارسی</button><button type="button" data-lang="en" lang="en">English</button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="verdict">
+    <div class="say">
+      <h1 id="verdict" aria-live="polite"></h1>
+      <p id="verdict2" class="lead"></p>
+      <div class="choices">
+        <div><p class="q" id="q-cost" data-t="qCost"></p><div class="seg" role="group" aria-labelledby="q-cost"><button type="button" data-case="low" data-t="low"></button><button type="button" data-case="likely" data-t="likely"></button></div></div>
+        <div><p class="q" id="q-uni" data-t="qUni"></p><div class="seg" role="group" aria-labelledby="q-uni"><button type="button" data-uni="home" data-t="uniHome"></button><button type="button" data-uni="away" data-t="uniAway"></button></div></div>
+      </div>
+    </div>
+    <div class="gauge">
+      <div id="chart"></div>
+      <div class="scrub"><label for="month" data-t="scrub"></label><input id="month" type="range" min="0" max="18" step="1" dir="ltr"><output id="read" for="month"></output></div>
+    </div>
+  </section>
+
+  <div class="cols">
+  <section aria-labelledby="h-bill">
+    <h2 id="h-bill" data-t="hBill"></h2>
+    <p class="note" data-t="billNote"></p>
+    <dl class="ledger" id="ledger"></dl>
+    <button type="button" class="link" id="reset" data-t="reset"></button>
+  </section>
+
+  <section aria-labelledby="h-when">
+    <h2 id="h-when" data-t="hWhen"></h2>
+    <label class="pick"><span data-t="leaseEnd"></span><select id="leaseEnd"></select></label>
+    <ol class="when" id="when"></ol>
+  </section>
+  </div>
+
+  <section class="wait" aria-labelledby="h-wait">
+    <h2 id="h-wait" data-t="hWait"></h2>
+    <p class="note" data-t="waitNote"></p>
+    <div id="wait"></div>
+  </section>
+
+  <section aria-labelledby="h-flats">
+    <h2 id="h-flats" data-t="hFlats"></h2>
+    <p class="note" data-t="flatsNote"></p>
+    <ul class="flats" id="flats"></ul>
+  </section>
+
+  <section class="ask" aria-labelledby="h-ask">
+    <h2 id="h-ask" data-t="hAsk"></h2>
+    <ul id="ask"></ul>
+    <p class="note" data-t="foot"></p>
+  </section>
+</main>
+<noscript><p style="padding:1rem">این صفحه به جاوااسکریپت نیاز دارد. This page needs JavaScript.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
